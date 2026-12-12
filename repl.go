@@ -1,10 +1,29 @@
 package main
 
 import (
+	"bufio"
+	"fmt"
+	"os"
 	"strings"
 )
 
 func cleanInput(text string) []string {
-	words := strings.Fields(strings.ToLower(text))
+	output := strings.ToLower(text)
+	words := strings.Fields(output)
 	return words
+}
+
+func startRepl() {
+	scanner := bufio.NewScanner(os.Stdin)
+	for {
+		fmt.Print("Pokedex > ")
+		scanner.Scan()
+		input := scanner.Text()
+		words := cleanInput(input)
+		if len(words) == 0 {
+			continue
+		}
+		commandName := words[0]
+		fmt.Printf("Your command was: %s\n", commandName)
+	}
 }
