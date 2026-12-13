@@ -5,6 +5,8 @@ import (
 	"fmt"
 	"os"
 	"strings"
+
+	"github.com/BahryJarbou/pokedexcli/pokeapi"
 )
 
 func cleanInput(text string) []string {
@@ -25,7 +27,7 @@ func startRepl(cfg *config) {
 		}
 		commandName := words[0]
 
-		command, exists := getCommands()[commandName]
+		command, exists := cfg.commands[commandName]
 		if exists {
 			err := command.callback(cfg)
 			if err != nil {
@@ -57,9 +59,22 @@ func getCommands() map[string]cliCommand {
 			description: "Exit the Pokedex",
 			callback:    commandExit,
 		},
+		"map": {
+			name:        "map",
+			description: "Show the next 20 locations",
+			callback:    commandMapf,
+		},
+		"mapb": {
+			name:        "mapb",
+			description: "Show the previous 20 locations",
+			callback:    commandMapb,
+		},
 	}
 }
 
 type config struct {
-	commands map[string]cliCommand
+	commands            map[string]cliCommand
+	pokeapiClient       pokeapi.Client
+	nextLocationURL     *string
+	previouslocationURL *string
 }
