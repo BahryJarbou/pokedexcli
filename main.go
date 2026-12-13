@@ -1,8 +1,16 @@
 package main
 
+import (
+	"time"
+
+	"github.com/BahryJarbou/pokedexcli/pokeapi"
+)
+
 func main() {
-	cfg := config{
-		commands: getCommands(),
+	pokeClient := pokeapi.NewClient(5 * time.Second)
+	cfg := &config{
+		commands:      getCommands(),
+		pokeapiClient: pokeClient,
 	}
-	startRepl(&cfg)
+	startRepl(cfg)
 }
