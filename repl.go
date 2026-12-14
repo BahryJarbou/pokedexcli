@@ -6,7 +6,7 @@ import (
 	"os"
 	"strings"
 
-	"github.com/BahryJarbou/pokedexcli/pokeapi"
+	"github.com/BahryJarbou/pokedexcli/internal/pokeapi"
 )
 
 func cleanInput(text string) []string {
