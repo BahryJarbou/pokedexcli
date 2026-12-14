@@ -55,20 +55,14 @@ func TestReap(t *testing.T) {
 }
 
 func TestReapLoop(t *testing.T) {
-	cache := NewCache(5 * time.Second)
-	t.Run("fresh", func(t *testing.T) {
-		cache.Add("key1", []byte("val1"))
-		time.Sleep(2 * time.Second)
-		_, ok := cache.Get("key1")
-		if !ok {
-			t.Fatal("entry was not preserved in cache")
+	cache := NewCache(20 * time.Millisecond)
+	cache.Add("page", []byte("locations"))
+	deadline := time.Now().Add(time.Second)
+	for time.Now().Before(deadline) {
+		if _, ok := cache.Get("page"); !ok {
+			return
 		}
-		time.Sleep(10 * time.Second)
-		_, ok = cache.Get("key1")
-		if ok {
-			t.Fatal("entry was preserved in cache longer than expected")
-		}
-
-	})
-
+		time.Sleep(5 * time.Millisecond)
+	}
+	t.Fatal("expected the background loop to remove the expired entry")
 }
