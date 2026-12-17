@@ -25,7 +25,7 @@ func commandCatch(cfg *config, args ...string) error {
 	successScore := randScore - pokemon.BaseExperience
 	if successScore > 0 {
 		fmt.Printf("%s was caught!\n", pokemonName)
-		cfg.caughtPokemon[pokemonName] = pokemon
+		cfg.caughtPokemon[pokemon.Name] = pokemon
 		return nil
 	} else {
 		fmt.Printf("%s escaped!\n", pokemonName)
